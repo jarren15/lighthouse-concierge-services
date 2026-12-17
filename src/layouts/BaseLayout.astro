@@ -1,0 +1,168 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.jpg";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about/", label: "About" },
+  { href: "/personal-concierge/", label: "Personal Concierge" },
+  { href: "/business-concierge/", label: "Business Concierge" },
+  { href: "/travel/", label: "Travel" },
+  { href: "/resources/", label: "Resources" },
+  { href: "/contact/", label: "Contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <a class="button skip-link" href="#main">
+      Skip to main content
+    </a>
+    <header class="site-header">
+      <div class="container site-header-layout">
+        <a class="site-logo" href="/">
+          <Image
+            class="site-logo-image"
+            src={logo}
+            alt="Lighthouse Concierge Services home"
+            width={112}
+            height={112}
+            densities={[1, 2]}
+            loading="eager"
+          />
+        </a>
+        <nav>
+          <ul class="site-nav-list">
+            {navLinks.map(({ href, label }) => (
+              <li>
+                <a
+                  class="site-nav-link"
+                  href={href}
+                  aria-current={
+                    href === Astro.url.pathname ? "page" : undefined
+                  }
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="section site-footer inverse">
+      <div class="container">
+        <p class="site-footer-name">Lighthouse Concierge Services</p>
+        <p>Helping Businesses Grow &amp; Busy Lives Flow.</p>
+        <p>
+          Whatever season of life or business you're in, let Lighthouse help
+          light the way.
+        </p>
+        <p>
+          Proudly serving Yuba City, Marysville and the surrounding Yuba-Sutter
+          communities.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    z-index: 1;
+    translate: 0 -200%;
+  }
+
+  .skip-link:focus {
+    translate: none;
+  }
+
+  .site-header {
+    border-block-end: var(--border-accent);
+    background-color: var(--color-white);
+  }
+
+  .site-header-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-block: var(--space-xs);
+  }
+
+  .site-logo {
+    display: block;
+  }
+
+  .site-logo-image {
+    width: 6rem;
+  }
+
+  .site-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav-link {
+    display: block;
+    padding-block: var(--space-xs);
+    font-size: var(--font-size-nav);
+    text-decoration: none;
+  }
+
+  .site-nav-link:hover {
+    text-decoration-line: underline;
+  }
+
+  .site-nav-link[aria-current="page"] {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .site-footer {
+    text-align: center;
+  }
+
+  .site-footer-name {
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+  }
+
+  @media (width >= 64rem) {
+    .site-header-layout {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .site-logo-image {
+      width: 7rem;
+    }
+  }
+</style>

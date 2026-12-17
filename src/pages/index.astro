@@ -1,0 +1,231 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import placeholderPhoto from "../assets/placeholder-photo.jpg";
+
+const services = [
+  {
+    title: "Personal Concierge",
+    summary: "Making everyday life and life's transitions easier.",
+    href: "/personal-concierge/",
+    linkLabel: "Explore services",
+  },
+  {
+    title: "Business Concierge",
+    summary: "Helping businesses grow, connect and thrive.",
+    href: "/business-concierge/",
+    linkLabel: "Explore services",
+  },
+  {
+    title: "Travel Concierge",
+    summary: "Thoughtfully planned journeys and memorable experiences.",
+    href: "/travel/",
+    linkLabel: "Explore travel",
+  },
+];
+
+const reasons = [
+  "Personalized services tailored to your needs",
+  "Strong community connections and professional relationships",
+  "Compassionate, dependable support",
+  "Flexible project-based and ongoing assistance",
+  "One point of contact for a variety of needs",
+];
+---
+
+<BaseLayout
+  title="Lighthouse Concierge Services | Helping Businesses Grow & Busy Lives Flow"
+  description="Personalized concierge support for individuals, families, seniors and businesses in Yuba City, Marysville and the Yuba-Sutter area."
+>
+  <section class="section hero">
+    <div class="container hero-layout">
+      <div>
+        <h1>Life Made a Little Easier.</h1>
+        <p class="hero-lead">
+          More time for what matters. The right support when you need it most.
+        </p>
+        <a class="button" href="/contact/">
+          Let's Get Started
+        </a>
+      </div>
+      <Image
+        class="hero-photo"
+        src={placeholderPhoto}
+        alt=""
+        widths={[480, 960, 1440]}
+        sizes="(width >= 64rem) 34rem, 100vw"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="section services">
+    <div class="container">
+      <h2 class="services-heading">How Can We Help You?</h2>
+      <ul class="service-list">
+        {services.map(({ title, summary, href, linkLabel }) => (
+          <li class="service-card">
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <a href={href}>
+              {linkLabel} <span aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section call-band inverse">
+    <div class="container">
+      <h2>Too Much to Do? Call Michelle!</h2>
+      <p class="call-band-lead">
+        One call. Personalized support. More peace of mind.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container welcome-layout">
+      <div>
+        <h2>Welcome</h2>
+        <p>
+          Life is busy, businesses are demanding, and sometimes there simply
+          aren't enough hours in the day. At Lighthouse Concierge Services, we
+          provide personalized solutions that help individuals, families,
+          seniors and businesses navigate everyday responsibilities, important
+          transitions and new opportunities.
+        </p>
+        <p>
+          Whether you're organizing your home, preparing for a move, supporting
+          an aging loved one, growing your business or planning your next
+          adventure, we're here to make the process easier.
+        </p>
+        <p>
+          Our mission is simple: to give you back your time, reduce your stress
+          and connect you with the right resources.
+        </p>
+      </div>
+      <div>
+        <h2>Why choose Lighthouse?</h2>
+        <ul class="reason-list">
+          {reasons.map((reason) => (
+            <li class="reason">{reason}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="container">
+      <h2 class="closing-heading">
+        You don't have to do it all. And you don't have to figure it all out
+        alone.
+      </h2>
+      <a class="button" href="/contact/">
+        Schedule a Consultation
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-layout {
+    display: grid;
+    align-items: center;
+    gap: var(--space-l);
+  }
+
+  .hero-lead {
+    margin-block-end: var(--space-l);
+    font-size: var(--font-size-lead);
+  }
+
+  .hero-photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .services {
+    background-color: var(--color-white);
+  }
+
+  .services-heading {
+    margin-block-end: var(--space-l);
+    text-align: center;
+  }
+
+  .service-list {
+    display: grid;
+    gap: var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service-card {
+    padding-block-start: var(--space-m);
+    border-block-start: var(--border-accent);
+  }
+
+  .call-band {
+    text-align: center;
+  }
+
+  .call-band-lead {
+    font-size: var(--font-size-lead);
+  }
+
+  .welcome-layout {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .reason-list {
+    margin: 0;
+    padding-inline-start: var(--space-m);
+  }
+
+  .reason::marker {
+    color: var(--color-gold);
+  }
+
+  .reason + .reason {
+    margin-block-start: var(--space-xs);
+  }
+
+  .closing {
+    background-color: var(--color-white);
+    text-align: center;
+  }
+
+  .closing-heading {
+    max-width: var(--width-text);
+    margin-inline: auto;
+    margin-block-end: var(--space-l);
+  }
+
+  @media (width >= 48rem) {
+    .service-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .hero-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+
+    .hero-photo {
+      aspect-ratio: 1 / 1;
+    }
+
+    .welcome-layout {
+      grid-template-columns: 3fr 2fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>
