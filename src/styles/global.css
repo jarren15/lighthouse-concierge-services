@@ -27,6 +27,8 @@
   --width-content: 72rem;
   --width-text: 40rem;
   --border-accent: 1px solid var(--color-gold);
+  --radius-s: 0.25rem;
+  --radius-l: 0.75rem;
   --shadow-raised:
     0 1px 2px rgb(23 23 23 / 6%), 0 4px 12px rgb(23 23 23 / 6%);
   --shadow-lifted:
@@ -132,10 +134,20 @@ img {
 }
 
 .tile {
+  position: relative;
   padding: var(--space-l);
-  border-block-start: var(--border-accent);
+  border-radius: var(--radius-l);
   background-color: var(--color-cream);
   box-shadow: var(--shadow-raised);
+}
+
+/* Stops at the rounded corners so the gold line stays straight. */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--radius-l);
+  border-block-start: var(--border-accent);
 }
 
 .inverse {
@@ -152,6 +164,7 @@ img {
   display: inline-block;
   padding: var(--space-s) var(--space-l);
   border: 1px solid var(--color-button-background);
+  border-radius: var(--radius-s);
   background-color: var(--color-button-background);
   color: var(--color-button-text);
   letter-spacing: 0.05em;
