@@ -1,12 +1,23 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import placeholderPhoto from "../assets/placeholder-photo.jpg";
+import heroPhoto from "../assets/hero-conversation.jpg";
+
+// On desktop the 3:2 photo is cropped to 4:5 in a 34rem column, so it needs a
+// source nearly twice as wide as the column to stay sharp.
+const heroPhotoSizes = "(width >= 64rem) 64rem, 100vw";
 
 const services = [
   {
     title: "Personal Concierge",
     summary: "Making everyday life and life's transitions easier.",
+    areas: [
+      "Organizing & Decluttering",
+      "Downsizing & Move Coordination",
+      "Everyday Assistance",
+      "Patient Advocacy & Resource Navigation",
+      "Senior & Family Transition Support",
+    ],
     href: "/personal-concierge/",
     linkLabel: "Explore services",
     featured: true,
@@ -14,8 +25,16 @@ const services = [
   {
     title: "Business Concierge",
     summary: "Helping businesses grow, connect and thrive.",
+    areas: [
+      "Business & Administrative Support",
+      "Website & Social Media Support",
+      "Networking & Community Engagement",
+      "Event & Trade Show Support",
+      "Marketing & Business Promotion",
+    ],
     href: "/business-concierge/",
     linkLabel: "Explore services",
+    wide: true,
   },
   {
     title: "Travel Concierge",
@@ -23,14 +42,41 @@ const services = [
     href: "/travel/",
     linkLabel: "Explore travel",
   },
+  {
+    title: "Community Resources",
+    summary: "If we don't do it, we'll help you find someone who does.",
+    href: "/resources/",
+    linkLabel: "Explore resources",
+  },
+];
+
+const promises = [
+  {
+    title: "Simplifying Lives.",
+    summary:
+      "Helping individuals and families navigate everyday responsibilities and life's transitions.",
+  },
+  {
+    title: "Strengthening Businesses.",
+    summary:
+      "Helping entrepreneurs stay visible, organized, connected and focused on growth.",
+  },
+  {
+    title: "Creating Connections.",
+    summary:
+      "Bringing people and resources together to make life a little easier.",
+  },
 ];
 
 const reasons = [
-  "Personalized services tailored to your needs",
-  "Strong community connections and professional relationships",
-  "Compassionate, dependable support",
-  "Flexible project-based and ongoing assistance",
-  "One point of contact for a variety of needs",
+  {
+    text: "Strong community connections and professional relationships",
+    featured: true,
+  },
+  { text: "Personalized services tailored to your needs" },
+  { text: "Compassionate, dependable support" },
+  { text: "Flexible project-based and ongoing assistance" },
+  { text: "One point of contact for a variety of needs" },
 ];
 ---
 
@@ -38,9 +84,10 @@ const reasons = [
   title="Lighthouse Concierge Services | Helping Businesses Grow & Busy Lives Flow"
   description="Personalized concierge support for individuals, families, seniors and businesses in Yuba City, Marysville and the Yuba-Sutter area."
 >
-  <section class="section hero">
+  <section class="section">
     <div class="container hero-layout">
       <div>
+        <p class="hero-eyebrow">Personal, Business &amp; Travel Concierge</p>
         <h1>Life Made a Little Easier.</h1>
         <p class="hero-lead">
           More time for what matters. The right support when you need it most.
@@ -49,35 +96,51 @@ const reasons = [
           Let's Get Started
         </a>
       </div>
-      <Image
-        class="hero-photo"
-        src={placeholderPhoto}
-        alt=""
-        widths={[480, 960, 1440]}
-        sizes="(width >= 64rem) 34rem, 100vw"
-        loading="eager"
-      />
+      <div class="hero-media">
+        <Image
+          class="hero-photo"
+          src={heroPhoto}
+          alt=""
+          widths={[480, 960, 1440, 2000]}
+          sizes={heroPhotoSizes}
+          loading="eager"
+        />
+      </div>
     </div>
   </section>
 
   <section class="section services">
     <div class="container">
-      <h2 class="services-heading">How Can We Help You?</h2>
+      <h2 class="section-heading">How Can We Help You?</h2>
       <ul class="service-list">
-        {services.map(({ title, summary, href, linkLabel, featured }) => (
-          <li
-            class:list={[
-              "service-card",
-              { "service-card-featured inverse": featured },
-            ]}
-          >
-            <h3 class="service-card-title">{title}</h3>
-            <p>{summary}</p>
-            <a class="service-card-link" href={href}>
-              {linkLabel} <span aria-hidden="true">&rarr;</span>
-            </a>
-          </li>
-        ))}
+        {services.map(
+          ({ title, summary, areas, href, linkLabel, featured, wide }) => (
+            <li
+              class:list={[
+                "tile service-card",
+                {
+                  "service-card-featured inverse": featured,
+                  "service-card-wide": wide,
+                },
+              ]}
+            >
+              <h3 class="service-card-title">{title}</h3>
+              <p>{summary}</p>
+              {areas && (
+                <ul class="service-area-list">
+                  {areas.map((area) => (
+                    <li class="service-area">{area}</li>
+                  ))}
+                </ul>
+              )}
+              <p class="service-card-action">
+                <a class="service-card-link" href={href}>
+                  {linkLabel} <span aria-hidden="true">&rarr;</span>
+                </a>
+              </p>
+            </li>
+          ),
+        )}
       </ul>
     </div>
   </section>
@@ -92,34 +155,51 @@ const reasons = [
   </section>
 
   <section class="section">
-    <div class="container welcome-layout">
-      <div>
-        <h2>Welcome</h2>
-        <p>
-          Life is busy, businesses are demanding, and sometimes there simply
-          aren't enough hours in the day. At Lighthouse Concierge Services, we
-          provide personalized solutions that help individuals, families,
-          seniors and businesses navigate everyday responsibilities, important
-          transitions and new opportunities.
-        </p>
-        <p>
-          Whether you're organizing your home, preparing for a move, supporting
-          an aging loved one, growing your business or planning your next
-          adventure, we're here to make the process easier.
-        </p>
-        <p>
+    <div class="container">
+      <div class="welcome-layout">
+        <div>
+          <h2>Welcome</h2>
+          <p>
+            Life is busy, businesses are demanding, and sometimes there simply
+            aren't enough hours in the day. At Lighthouse Concierge Services,
+            we provide personalized solutions that help individuals, families,
+            seniors and businesses navigate everyday responsibilities,
+            important transitions and new opportunities.
+          </p>
+          <p>
+            Whether you're organizing your home, preparing for a move,
+            supporting an aging loved one, growing your business or planning
+            your next adventure, we're here to make the process easier.
+          </p>
+        </div>
+        <p class="welcome-mission">
           Our mission is simple: to give you back your time, reduce your stress
           and connect you with the right resources.
         </p>
       </div>
-      <div>
-        <h2>Why choose Lighthouse?</h2>
-        <ul class="reason-list">
-          {reasons.map((reason) => (
-            <li class="reason">{reason}</li>
-          ))}
-        </ul>
-      </div>
+      <ul class="promise-list">
+        {promises.map(({ title, summary }) => (
+          <li class="promise">
+            <h3>{title}</h3>
+            <p>{summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section reasons">
+    <div class="container">
+      <h2 class="section-heading">Why choose Lighthouse?</h2>
+      <ul class="reason-list">
+        {reasons.map(({ text, featured }) => (
+          <li
+            class:list={["tile reason", { "reason-featured inverse": featured }]}
+          >
+            {text}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -140,7 +220,22 @@ const reasons = [
   .hero-layout {
     display: grid;
     align-items: center;
-    gap: var(--space-l);
+    gap: var(--space-xl);
+  }
+
+  .hero-eyebrow {
+    margin-block-end: var(--space-m);
+    font-size: var(--font-size-label);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-eyebrow::before {
+    content: "";
+    display: block;
+    inline-size: var(--space-xl);
+    margin-block-end: var(--space-s);
+    border-block-start: var(--border-accent);
   }
 
   .hero-lead {
@@ -148,22 +243,40 @@ const reasons = [
     font-size: var(--font-size-lead);
   }
 
+  .hero-media {
+    position: relative;
+  }
+
+  /* An offset gold frame behind the photo gives the hero its layered depth. */
+  .hero-media::before {
+    content: "";
+    position: absolute;
+    inset: var(--space-s) calc(-1 * var(--space-s)) calc(-1 * var(--space-s))
+      var(--space-s);
+    border: var(--border-accent);
+  }
+
   .hero-photo {
+    position: relative;
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
+    object-position: 15% center;
+    box-shadow: var(--shadow-raised);
   }
 
-  .services {
+  .services,
+  .reasons {
     background-color: var(--color-white);
   }
 
-  .services-heading {
-    margin-block-end: var(--space-l);
+  .section-heading {
+    margin-block-end: var(--space-xl);
     text-align: center;
   }
 
-  .service-list {
+  .service-list,
+  .reason-list {
     display: grid;
     gap: var(--space-m);
     margin: 0;
@@ -175,23 +288,33 @@ const reasons = [
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: var(--space-l);
-    border-block-start: var(--border-accent);
-    background-color: var(--color-cream);
-    box-shadow: var(--shadow-raised);
-  }
-
-  .service-card-featured {
-    background-color: var(--color-black);
   }
 
   .service-card-featured .service-card-title {
     font-size: var(--font-size-h2);
   }
 
-  .service-card-link {
+  .service-area-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 0 var(--space-m);
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service-area {
+    padding-block: var(--space-xs);
+    border-block-start: var(--border-accent);
+  }
+
+  .service-card-action {
     margin-block-start: auto;
-    padding-block-start: var(--space-s);
+    padding-block-start: var(--space-m);
+  }
+
+  .service-area-list + .service-card-action {
+    margin-block-start: 0;
   }
 
   /* Stretches the link over the whole tile so the entire tile is clickable. */
@@ -229,21 +352,36 @@ const reasons = [
     gap: var(--space-l);
   }
 
-  .reason-list {
-    margin: 0;
+  .welcome-mission {
     padding-inline-start: var(--space-m);
+    border-inline-start: var(--border-accent);
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-heading);
   }
 
-  .reason::marker {
-    color: var(--color-gold);
+  .promise-list {
+    display: grid;
+    gap: var(--space-l);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .reason + .reason {
-    margin-block-start: var(--space-xs);
+  .promise {
+    padding-block-start: var(--space-m);
+    border-block-start: var(--border-accent);
+  }
+
+  .reason {
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-heading);
   }
 
   .closing {
-    background-color: var(--color-white);
     text-align: center;
   }
 
@@ -262,27 +400,54 @@ const reasons = [
   }
 
   @media (width >= 48rem) {
-    .service-list {
-      grid-template-columns: 3fr 2fr;
+    .service-list,
+    .reason-list {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .service-card-featured {
-      grid-row: span 2;
+    .service-card-featured,
+    .service-card-wide,
+    .reason-featured {
+      grid-column: span 2;
+    }
+
+    .reason-featured {
+      font-size: var(--font-size-h2);
+    }
+
+    .promise-list {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
   @media (width >= 64rem) {
     .hero-layout {
       grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl);
     }
 
     .hero-photo {
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 5;
+    }
+
+    .service-list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .service-card-featured {
+      grid-row: span 2;
+    }
+
+    .service-card-featured .service-area-list {
+      grid-template-columns: 1fr;
+    }
+
+    .reason-list {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .welcome-layout {
       grid-template-columns: 3fr 2fr;
+      align-items: center;
       gap: var(--space-xl);
     }
   }

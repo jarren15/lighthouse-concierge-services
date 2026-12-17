@@ -10,6 +10,7 @@
   --font-heading: georgia, serif;
   --font-body: georgia, serif;
   --font-size-nav: 1rem;
+  --font-size-label: 1rem;
   --font-size-body: 1.125rem;
   --font-size-lead: 1.25rem;
   --font-size-h3: 1.5rem;
@@ -128,6 +129,13 @@ img {
   .section {
     padding-block: var(--space-2xl);
   }
+}
+
+.tile {
+  padding: var(--space-l);
+  border-block-start: var(--border-accent);
+  background-color: var(--color-cream);
+  box-shadow: var(--shadow-raised);
 }
 
 .inverse {
