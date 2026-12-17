@@ -61,6 +61,8 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
   - **Bento grid:** show groups of related items, like services, as tiles of different sizes on a CSS grid. Make the most important tile the largest. Stack the tiles in one column on phones.
   - **Bold type:** large headings on a clear size scale, so visitors see what matters most at a glance.
   - **Subtle depth:** soft, low shadows or light layering on tiles and raised elements. Nothing heavy.
+  - **Glass:** use it only where an element sits over a photo or scrolling content, like a sticky header or a panel on a photo. Give it a translucent surface, a light background blur and a thin, semi-transparent border. Text on glass must meet WCAG 2.2 AA contrast against the lowest-contrast part of what's behind it. Use a solid surface instead when the browser doesn't support `backdrop-filter` or the visitor has turned on reduced transparency. Keep the blur small and glass surfaces few, so pages stay fast.
+  - **Corners:** round only self-contained components, using two sizes: the larger one for tiles, cards, glass panels, standalone photos and interactive containers like menus and dialogs, and the smaller one for buttons, form fields and anything inside a rounded component. Keep structural parts square: the header, the footer, full-width sections and layouts, and the thin gold lines. Keep rounding moderate: no pill-shaped buttons or heavily rounded tiles.
   - **Motion:** animate only where it helps visitors follow what changed. Keep animations fluid and short, and make page and state changes seamless. Use CSS, including cross-document view transitions for page changes, and no animation libraries.
   - **Microinteractions:** hover, focus and press states on links, buttons and tiles. Each one gives feedback on what the visitor did; none are decoration.
 - Buttons: black with gold text, or gold with black text.
@@ -69,7 +71,7 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
 - Accessibility: meet WCAG 2.2 AA. Large, readable text, strong contrast, simple navigation.
 - Must work on phones, tablets and desktops.
 - Keep pages fast: optimized images, little JavaScript.
-- Set colors, fonts, type sizes, spacing, shadows, animation timings and button styles once as CSS variables and reuse them everywhere.
+- Set colors, fonts, type sizes, spacing, shadows, glass surfaces, corner sizes, animation timings and button styles once as CSS variables and reuse them everywhere.
 - Respect the visitor's reduced-motion setting: turn off nonessential animations and transitions.
 - If a design choice conflicts with accessibility, ease of use or speed, those win.
 - Respect privacy: collect only what's needed, no tracking without consent, nothing that autoplays.
