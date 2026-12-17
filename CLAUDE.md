@@ -9,6 +9,7 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
 - `context/reference-notes.txt`: client notes and a link to the client's ChatGPT brief (site plan, page content, branding).
 - `context/logo.jpg`: current logo. It's small (500 × 500) with a white background. A better file has been asked for.
 - If something isn't in these sources or this file, ask. Don't guess.
+- Be consistent: same names, formats and patterns every time. Say exactly what you mean, and don't vary things for no reason.
 
 ## Current phase
 
@@ -41,8 +42,14 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
 - Look: elegant, timeless, welcoming. Lots of space, cream and white backgrounds with some black sections, thin gold lines.
 - Buttons: black with gold text, or gold with black text.
 - Avoid: lots of icons, little decorative widgets, swooping lines, busy backgrounds, or anything that looks like a generic template.
-- Accessibility: large, readable text, strong contrast, simple navigation.
+- Design around people and what they came to do: find the right service and get in touch. Keep it modern and minimal, and give every element a reason to be there.
+- Accessibility: meet WCAG 2.2 AA. Large, readable text, strong contrast, simple navigation.
 - Must work on phones, tablets and desktops.
+- Keep pages fast: optimized images, little JavaScript.
+- Set colors, fonts, spacing and button styles once as CSS variables and reuse them everywhere.
+- Animations only where they help, like a button hover. Respect the visitor's reduced-motion setting.
+- Respect privacy: collect only what's needed, no tracking without consent, nothing that autoplays.
+- Use new tech only when it clearly helps visitors.
 
 ## Site map
 
