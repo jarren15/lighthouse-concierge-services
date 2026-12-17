@@ -1,0 +1,63 @@
+# Lighthouse Concierge Services website
+
+Website for Lighthouse Concierge Services, run by founder Michelle Collier in the Yuba-Sutter area (Yuba City, Marysville). Tagline: "Helping Businesses Grow & Busy Lives Flow."
+
+`AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` are identical copies. Change all three together.
+
+## Where the facts come from
+
+- `context/reference-notes.txt`: client notes and a link to the client's ChatGPT brief (site plan, page content, branding).
+- `context/logo.jpg`: current logo. It's small (500 × 500) with a white background. A better file has been asked for.
+- If something isn't in these sources or this file, ask. Don't guess.
+
+## Current phase
+
+- Build the home page first, as a sample for the client.
+- Use placeholder text and photos for now. Real content comes later.
+
+## Tech stack
+
+- **Astro**, built as plain static files (the `dist/` folder) and uploaded to the host.
+- **Plain CSS**, no styling library.
+- **Astro's built-in image optimization** and **`@astrojs/sitemap`**.
+- Later, when the full site is built:
+  - **Less Annoying CRM** web form for the contact form (check it can be styled to match).
+  - **Calendly** for booking consultations.
+  - **YouTube** embeds for videos.
+  - **Pagefind** for the resource directory search.
+- Client self-editing is planned (Keystatic was the pick), but it needs a server and GoDaddy basic hosting doesn't have one. Revisit before adding it.
+- Don't add other dependencies unless they're really needed.
+
+## Hosting and domain
+
+- Domain: **concierge-4u.com**, at GoDaddy.
+- Hosting: a basic GoDaddy **Web Hosting** plan, which the client still has to buy. Not the GoDaddy Website Builder or WordPress plans.
+- The client also owns lighthouseconcierges.com and welcomeyubasutterbusiness.com (the magazine). Neither is part of this site yet.
+
+## Branding and design
+
+- Colors: black `#171717`, gold `#C5A46D`, cream `#F5EFE4`, white `#FFFFFF`.
+- Fonts: **The Seasons** for headings, **Georgia Pro** for body text. Licenses are still pending, so fall back to Georgia until then.
+- Look: elegant, timeless, welcoming. Lots of space, cream and white backgrounds with some black sections, thin gold lines.
+- Buttons: black with gold text, or gold with black text.
+- Avoid: lots of icons, little decorative widgets, swooping lines, busy backgrounds, or anything that looks like a generic template.
+- Accessibility: large, readable text, strong contrast, simple navigation.
+- Must work on phones, tablets and desktops.
+
+## Site map
+
+Main pages: Home, About, Personal Concierge, Business Concierge, Travel, Resources, Contact. Build so more pages can be added later without a redesign.
+
+## Content rules
+
+- Don't advertise licensed home care, hands-on caregiving, giving medication, or medical services.
+- Describe moving help as packing, unpacking and coordination, not moving people's belongings.
+- Travel planning, travel companionship and payment processing offers must be confirmed by the client before they go live. California has registration rules for selling travel.
+- Don't publish pricing, unconfirmed credentials, contact details or guarantees until the client confirms them.
+- The Welcome Yuba-Sutter Business Magazine keeps its own website. Only link to it.
+
+## Waiting on the client
+
+- GoDaddy Web Hosting plan.
+- A better logo file, ideally with a clear background.
+- Font licenses for The Seasons and Georgia Pro.
