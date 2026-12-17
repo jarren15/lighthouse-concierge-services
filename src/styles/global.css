@@ -40,11 +40,14 @@
   --glass-blur: blur(8px);
   --translate-lift: 0 -2px;
   --translate-press: 0 1px;
-  --translate-reveal: 0 var(--space-m);
+  --translate-reveal: 0 var(--space-l);
   --duration-hover: 150ms;
   --duration-menu: 200ms;
   --duration-page: 250ms;
-  --range-reveal: entry 0% entry 8rem;
+
+  /* Capped by screen height so short screens and large text never leave most
+     of the view half-faded. */
+  --range-reveal: entry 0% entry min(16rem, 30vh);
 }
 
 @media (width >= 64rem) {
