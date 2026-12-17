@@ -26,7 +26,7 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
   - **Calendly** for booking consultations.
   - **YouTube** embeds for videos.
   - **Pagefind** for the resource directory search.
-- Client self-editing is planned (Keystatic was the pick), but it needs a server and GoDaddy basic hosting doesn't have one. Revisit before adding it.
+- Client self-editing is planned (Keystatic was the pick), but it needs a server, which GoDaddy's basic Web Hosting plan probably can't run (GoDaddy sells Node.js hosting separately). Revisit before adding it.
 - Don't add other dependencies unless they're really needed.
 
 ## Hosting and domain
@@ -55,10 +55,12 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
 
 Main pages: Home, About, Personal Concierge, Business Concierge, Travel, Resources, Contact. Build so more pages can be added later without a redesign.
 
+The full site also needs: click-to-call, a contact form with a service picker, online booking, a blog with videos, testimonials, before-and-after galleries, magazine links, local SEO, and a privacy policy and terms.
+
 ## Content rules
 
 - Don't advertise licensed home care, hands-on caregiving, giving medication, or medical services.
-- Describe moving help as packing, unpacking and coordination, not moving people's belongings.
+- Describe moving help as packing, unpacking and coordination, not transporting people's belongings.
 - Travel planning, travel companionship and payment processing offers must be confirmed by the client before they go live. California has registration rules for selling travel.
 - Don't publish pricing, unconfirmed credentials, contact details or guarantees until the client confirms them.
 - The Welcome Yuba-Sutter Business Magazine keeps its own website. Only link to it.
