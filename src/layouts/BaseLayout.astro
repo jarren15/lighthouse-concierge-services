@@ -1,6 +1,6 @@
 ---
 import { Font, Image } from "astro:assets";
-import logo from "../assets/logo.jpg";
+import logo from "../assets/logo.png";
 import "../styles/global.css";
 
 interface Props {
@@ -163,6 +163,14 @@ const navLinks = [
     color: var(--color-heading);
     font-family: var(--font-heading);
     font-size: var(--font-size-h3);
+  }
+
+  /* Dark high-contrast themes would otherwise hide the logo's dark artwork. */
+  @media (forced-colors: active) {
+    .site-logo-image {
+      forced-color-adjust: none;
+      background-color: var(--color-white);
+    }
   }
 
   @media (width >= 64rem) {
