@@ -54,7 +54,7 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
 ## Branding and design
 
 - Colors: black `#171717`, gold `#C5A46D`, cream `#F5EFE4`, white `#FFFFFF`.
-- Fonts: **The Seasons** for headings, **Georgia Pro** for body text. Licenses are still pending, so fall back to Georgia until then.
+- Font: **Inter** for headings and body text, with the system sans-serif font as the fallback. Load it with Astro's built-in `fonts` setting and the Fontsource provider, so it's served from the site itself and needs no license fee.
 - Look: elegant, timeless, welcoming, with refined minimalism. Cream and white backgrounds with some black sections, thin gold lines.
 - Every page follows this design standard:
   - **Whitespace:** generous space around and between sections, so each one stands on its own.
@@ -95,4 +95,3 @@ The full site also needs: click-to-call, a contact form with a service picker, o
 
 - GoDaddy Web Hosting plan.
 - A better logo file, ideally with a clear background.
-- Font licenses for The Seasons and Georgia Pro.
