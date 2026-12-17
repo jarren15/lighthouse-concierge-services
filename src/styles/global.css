@@ -27,6 +27,7 @@
   --width-content: 72rem;
   --width-text: 40rem;
   --width-logo: 6rem;
+  --height-header: calc(var(--width-logo) + 2 * var(--space-xs));
   --border-accent: 1px solid var(--color-gold);
   --radius-s: 0.25rem;
   --radius-l: 0.75rem;
@@ -39,8 +40,11 @@
   --glass-blur: blur(8px);
   --translate-lift: 0 -2px;
   --translate-press: 0 1px;
+  --translate-reveal: 0 var(--space-m);
   --duration-hover: 150ms;
+  --duration-menu: 200ms;
   --duration-page: 250ms;
+  --range-reveal: entry 0% entry 8rem;
 }
 
 @media (width >= 64rem) {
@@ -82,11 +86,9 @@
 }
 
 /* Keeps focused and linked content clear of the sticky header. */
-@media (width >= 64rem) {
+@media (height >= 32rem) {
   html {
-    scroll-padding-block-start: calc(
-      var(--width-logo) + 2 * var(--space-xs) + var(--space-s)
-    );
+    scroll-padding-block-start: calc(var(--height-header) + var(--space-s));
   }
 }
 
@@ -213,5 +215,29 @@ img {
     transition:
       background-color var(--duration-hover),
       color var(--duration-hover);
+  }
+}
+
+/* Screen only: printed pages count as off-screen and would stay hidden. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Focused content shows at once, so its focus ring is never faded. */
+    .scroll-reveal:not(:focus-within) {
+      /* Longhands, because Lightning CSS would fold the timeline into the
+         animation shorthand, which browsers reject. */
+      animation-name: scroll-reveal;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: var(--range-reveal);
+    }
+  }
+}
+
+/* No "to" keyframe, so hover and press offsets still apply once revealed. */
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    translate: var(--translate-reveal);
   }
 }

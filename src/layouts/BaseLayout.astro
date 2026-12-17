@@ -48,21 +48,37 @@ const navLinks = [
           />
         </a>
         <nav>
-          <ul class="site-nav-list">
-            {navLinks.map(({ href, label }) => (
-              <li>
-                <a
-                  class="site-nav-link"
-                  href={href}
-                  aria-current={
-                    href === Astro.url.pathname ? "page" : undefined
-                  }
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <button
+            class="button site-menu-button"
+            type="button"
+            popovertarget="site-menu"
+          >
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <path
+                d="M2 5h16M2 10h16M2 15h16"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+            Menu
+          </button>
+          <div class="site-menu" id="site-menu" popover>
+            <ul class="site-nav-list">
+              {navLinks.map(({ href, label }) => (
+                <li>
+                  <a
+                    class="site-nav-link"
+                    href={href}
+                    aria-current={
+                      href === Astro.url.pathname ? "page" : undefined
+                    }
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
       </div>
     </header>
@@ -83,6 +99,16 @@ const navLinks = [
         </p>
       </div>
     </footer>
+    <script>
+      const menu = document.getElementById("site-menu");
+      const wideScreen = matchMedia("(width >= 64rem)");
+
+      // Wide screens show the full menu instead, so an open phone menu would
+      // otherwise stay stranded there after a tablet is rotated.
+      wideScreen.addEventListener("change", () => {
+        if (wideScreen.matches) menu?.hidePopover();
+      });
+    </script>
   </body>
 </html>
 
@@ -106,8 +132,8 @@ const navLinks = [
 
   .site-header-layout {
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-xs);
     padding-block: var(--space-xs);
   }
@@ -124,11 +150,28 @@ const navLinks = [
     width: var(--width-logo);
   }
 
+  .site-menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .site-menu:popover-open {
+    inset-block: calc(var(--height-header) + var(--space-xs)) auto;
+    inset-inline: auto var(--space-m);
+    inline-size: min(100% - 2 * var(--space-m), 20rem);
+    max-block-size: calc(100dvh - var(--height-header) - 2 * var(--space-xs));
+    margin: 0;
+    padding: var(--space-s) var(--space-m);
+    border: var(--glass-border);
+    border-radius: var(--radius-l);
+    background-color: var(--glass-surface);
+    box-shadow: var(--shadow-lifted);
+    color: inherit;
+    backdrop-filter: var(--glass-blur);
+  }
+
   .site-nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 var(--space-m);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -173,7 +216,22 @@ const navLinks = [
     }
   }
 
-  @media (width >= 64rem) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-menu:popover-open {
+      transition:
+        opacity var(--duration-menu),
+        translate var(--duration-menu);
+    }
+
+    @starting-style {
+      .site-menu:popover-open {
+        opacity: 0;
+        translate: 0 calc(-1 * var(--space-xs));
+      }
+    }
+  }
+
+  @media (height >= 32rem) {
     .site-header {
       position: sticky;
       inset-block-start: 0;
@@ -182,10 +240,22 @@ const navLinks = [
       background-color: var(--glass-surface);
       backdrop-filter: var(--glass-blur);
     }
+  }
 
-    .site-header-layout {
-      flex-direction: row;
-      justify-content: space-between;
+  @media (width >= 64rem) {
+    .site-menu-button {
+      display: none;
+    }
+
+    .site-menu {
+      display: contents;
+    }
+
+    .site-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 var(--space-m);
     }
   }
 </style>
