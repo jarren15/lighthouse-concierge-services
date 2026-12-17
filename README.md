@@ -70,7 +70,8 @@ Netlify gives the site an address like `your-project.netlify.app`. Open it to ch
 
 3. Delete every other `A` and `AAAA` record named `@`, including GoDaddy's default "Parked" record. More than one `A` record on `@` stops Netlify from issuing the HTTPS certificate.
 4. If the domain has **Forwarding** set up in GoDaddy, remove it.
-5. Back in Netlify, wait for the domain to show as verified. Netlify then adds a free HTTPS certificate on its own. Netlify recommends setting `www.concierge-4u.com` as the primary domain when DNS stays at GoDaddy.
+5. Back in Netlify, wait for it to detect the new DNS records. Netlify then adds a free HTTPS certificate on its own.
+6. Netlify recommends setting `www.concierge-4u.com` as the primary domain when DNS stays at GoDaddy. If you do, change `site` in `astro.config.mjs` to `https://www.concierge-4u.com` and redeploy, so the sitemap lists the same address.
 
 See Netlify's [external DNS guide](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/) for details.
 
@@ -111,7 +112,7 @@ Use this if the GoDaddy account that owns the domain already has a Web Hosting (
    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
    ```
 
-   Keep this file when you replace the site files.
+   If `public_html` already has a `.htaccess` file, add these lines to the top of it instead. File Manager may hide it: turn on **Show Hidden Files** in File Manager's **Settings** to see it. Keep this file when you replace the site files.
 
 ## Troubleshooting on Windows 11
 
