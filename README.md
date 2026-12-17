@@ -34,7 +34,7 @@ Press `Ctrl+C` in the terminal to stop the server.
 
 ## Deploy
 
-The site is plain static files, so it can be hosted on Netlify (free) or on a GoDaddy Web Hosting plan. Point the domain at only one of them at a time.
+Host the site on Netlify (free) or a GoDaddy Web Hosting plan. Point the domain at only one of them at a time.
 
 The domain, **concierge-4u.com**, is registered at GoDaddy and uses GoDaddy's DNS. Change DNS records only with the client's OK. DNS changes usually take effect within an hour, but can take up to 48 hours.
 
@@ -68,10 +68,9 @@ Netlify gives the site an address like `your-project.netlify.app`. Open it to ch
    | A     | `@`   | `75.2.60.5`                                       |
    | CNAME | `www` | `your-project.netlify.app` (your Netlify address) |
 
-3. Delete every other `A` and `AAAA` record named `@`, including GoDaddy's default "Parked" record. More than one `A` record on `@` stops Netlify from issuing the HTTPS certificate.
-4. If the domain has **Forwarding** set up in GoDaddy, remove it.
-5. Back in Netlify, wait for it to detect the new DNS records. Netlify then adds a free HTTPS certificate on its own.
-6. Netlify recommends setting `www.concierge-4u.com` as the primary domain when DNS stays at GoDaddy. If you do, change `site` in `astro.config.mjs` to `https://www.concierge-4u.com` and redeploy, so the sitemap lists the same address.
+3. Delete every other `A` and `AAAA` record named `@`, including GoDaddy's default "Parked" record, and remove any **Forwarding** set up for the domain. More than one `A` record on `@` stops Netlify from issuing the HTTPS certificate.
+4. Back in Netlify, wait for it to detect the new DNS records. Netlify then adds a free HTTPS certificate on its own.
+5. Netlify recommends setting `www.concierge-4u.com` as the primary domain when DNS stays at GoDaddy. If you do, change `site` in `astro.config.mjs` to `https://www.concierge-4u.com` and redeploy, so the sitemap lists the same address.
 
 See Netlify's [external DNS guide](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/) for details.
 
@@ -86,7 +85,7 @@ Use this if the GoDaddy account that owns the domain already has a Web Hosting (
 3. In GoDaddy, go to [My Products](https://account.godaddy.com/products), select **Manage** next to the Web Hosting plan, and open **File Manager** for the site.
 4. Open `public_html`. Move or delete any old site files there, after confirming nobody needs them.
 5. Select **Upload**, upload the zip, then right-click it and select **Extract**. Delete the zip afterwards.
-6. To update the site later, rebuild and repeat steps 2 to 5. Replace the old files, including the `_astro` folder, so no stale files are left behind.
+6. To update the site later, rebuild and repeat steps 2 to 5.
 
 #### Connect concierge-4u.com
 
