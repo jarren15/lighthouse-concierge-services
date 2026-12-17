@@ -34,6 +34,22 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
 - Domain: **concierge-4u.com**, at GoDaddy.
 - Hosting: a basic GoDaddy **Web Hosting** plan, which the client still has to buy. Not the GoDaddy Website Builder or WordPress plans.
 - The client also owns lighthouseconcierges.com and welcomeyubasutterbusiness.com (the magazine). Neither is part of this site yet.
+- lighthouseconcierges.com expires 2/28/2027. Its old WordPress hosting expired 11/28/2026.
+
+## GoDaddy and browser access
+
+- The domains are in Michelle Collier's GoDaddy account. We get in through Dianne's delegate access ("Products & Domains" level).
+- Use the **`playwright-extension-chrome`** MCP server. It opens Dianne's Chrome profile (`Profile 2`), which is signed in to GoDaddy. Click **Allow** on the Playwright connect page when asked.
+- To open the client's account: go to Delegate Access, click **Access now** next to Michelle Collier, and click **Exit access** when done.
+- Links:
+  - Delegate Access: https://account.godaddy.com/access
+  - My Products: https://account.godaddy.com/products
+  - Domain Manager: https://dcc.godaddy.com/
+  - DNS for concierge-4u.com: https://dcc.godaddy.com/control/dnsmanagement?domainName=concierge-4u.com
+- Look only. Don't buy, renew, change DNS or accept anything without the user's OK.
+- Open your own tab, close only that tab when done, and never sign out.
+- The ChatGPT brief link only loads in a real browser. Use the main `playwright` MCP server for it.
+- Playwright saves snapshots and logs to `.playwright-mcp/`. Git ignores that folder, but it can hold client account details, so delete it when you're done.
 
 ## Branding and design
 
