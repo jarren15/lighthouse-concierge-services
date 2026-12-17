@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Font, Image } from "astro:assets";
 import logo from "../assets/logo.jpg";
 import "../styles/global.css";
 
@@ -28,6 +28,7 @@ const navLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <Font cssVariable="--font-inter" preload />
   </head>
   <body>
     <a class="button skip-link" href="#main">
@@ -90,7 +91,7 @@ const navLinks = [
     position: absolute;
     inset-block-start: var(--space-s);
     inset-inline-start: var(--space-s);
-    z-index: 1;
+    z-index: 2;
     translate: 0 -200%;
   }
 
@@ -120,7 +121,7 @@ const navLinks = [
   }
 
   .site-logo-image {
-    width: 6rem;
+    width: var(--width-logo);
   }
 
   .site-nav-list {
@@ -165,13 +166,18 @@ const navLinks = [
   }
 
   @media (width >= 64rem) {
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      border-block-end: var(--glass-border);
+      background-color: var(--glass-surface);
+      backdrop-filter: var(--glass-blur);
+    }
+
     .site-header-layout {
       flex-direction: row;
       justify-content: space-between;
-    }
-
-    .site-logo-image {
-      width: 7rem;
     }
   }
 </style>
