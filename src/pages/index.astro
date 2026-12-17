@@ -9,6 +9,7 @@ const services = [
     summary: "Making everyday life and life's transitions easier.",
     href: "/personal-concierge/",
     linkLabel: "Explore services",
+    featured: true,
   },
   {
     title: "Business Concierge",
@@ -63,11 +64,16 @@ const reasons = [
     <div class="container">
       <h2 class="services-heading">How Can We Help You?</h2>
       <ul class="service-list">
-        {services.map(({ title, summary, href, linkLabel }) => (
-          <li class="service-card">
-            <h3>{title}</h3>
+        {services.map(({ title, summary, href, linkLabel, featured }) => (
+          <li
+            class:list={[
+              "service-card",
+              { "service-card-featured inverse": featured },
+            ]}
+          >
+            <h3 class="service-card-title">{title}</h3>
             <p>{summary}</p>
-            <a href={href}>
+            <a class="service-card-link" href={href}>
               {linkLabel} <span aria-hidden="true">&rarr;</span>
             </a>
           </li>
@@ -159,15 +165,55 @@ const reasons = [
 
   .service-list {
     display: grid;
-    gap: var(--space-l);
+    gap: var(--space-m);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .service-card {
-    padding-block-start: var(--space-m);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-l);
     border-block-start: var(--border-accent);
+    background-color: var(--color-cream);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .service-card-featured {
+    background-color: var(--color-black);
+  }
+
+  .service-card-featured .service-card-title {
+    font-size: var(--font-size-h2);
+  }
+
+  .service-card-link {
+    margin-block-start: auto;
+    padding-block-start: var(--space-s);
+  }
+
+  /* Stretches the link over the whole tile so the entire tile is clickable. */
+  .service-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .service-card:hover,
+  .service-card:has(.service-card-link:focus-visible) {
+    box-shadow: var(--shadow-lifted);
+    translate: var(--translate-lift);
+  }
+
+  .service-card:hover .service-card-link {
+    text-decoration-thickness: 2px;
+  }
+
+  .service-card:active {
+    box-shadow: var(--shadow-raised);
+    translate: var(--translate-press);
   }
 
   .call-band {
@@ -207,9 +253,21 @@ const reasons = [
     margin-block-end: var(--space-l);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .service-card {
+      transition:
+        box-shadow var(--duration-hover),
+        translate var(--duration-hover);
+    }
+  }
+
   @media (width >= 48rem) {
     .service-list {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 3fr 2fr;
+    }
+
+    .service-card-featured {
+      grid-row: span 2;
     }
   }
 

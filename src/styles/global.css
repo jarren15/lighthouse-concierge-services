@@ -13,8 +13,8 @@
   --font-size-body: 1.125rem;
   --font-size-lead: 1.25rem;
   --font-size-h3: 1.5rem;
-  --font-size-h2: 2rem;
-  --font-size-h1: 2.5rem;
+  --font-size-h2: 2.25rem;
+  --font-size-h1: 2.75rem;
   --line-height-body: 1.6;
   --line-height-heading: 1.2;
   --space-xs: 0.5rem;
@@ -26,13 +26,31 @@
   --width-content: 72rem;
   --width-text: 40rem;
   --border-accent: 1px solid var(--color-gold);
+  --shadow-raised:
+    0 1px 2px rgb(23 23 23 / 6%), 0 4px 12px rgb(23 23 23 / 6%);
+  --shadow-lifted:
+    0 2px 4px rgb(23 23 23 / 8%), 0 12px 28px rgb(23 23 23 / 12%);
+  --translate-lift: 0 -2px;
+  --translate-press: 0 1px;
   --duration-hover: 150ms;
+  --duration-page: 250ms;
 }
 
 @media (width >= 64rem) {
   :root {
-    --font-size-h2: 2.5rem;
-    --font-size-h1: 3.5rem;
+    --font-size-h3: 1.75rem;
+    --font-size-h2: 3rem;
+    --font-size-h1: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: var(--duration-page);
   }
 }
 
@@ -136,6 +154,10 @@ img {
 .button:hover {
   background-color: var(--color-button-text);
   color: var(--color-button-background);
+}
+
+.button:active {
+  translate: var(--translate-press);
 }
 
 @media (prefers-reduced-motion: no-preference) {
