@@ -55,15 +55,23 @@ Website for Lighthouse Concierge Services, run by founder Michelle Collier in th
 
 - Colors: black `#171717`, gold `#C5A46D`, cream `#F5EFE4`, white `#FFFFFF`.
 - Fonts: **The Seasons** for headings, **Georgia Pro** for body text. Licenses are still pending, so fall back to Georgia until then.
-- Look: elegant, timeless, welcoming. Lots of space, cream and white backgrounds with some black sections, thin gold lines.
+- Look: elegant, timeless, welcoming, with refined minimalism. Cream and white backgrounds with some black sections, thin gold lines.
+- Every page follows this design standard:
+  - **Whitespace:** generous space around and between sections, so each one stands on its own.
+  - **Bento grid:** show groups of related items, like services, as tiles of different sizes on a CSS grid. Make the most important tile the largest. Stack the tiles in one column on phones.
+  - **Bold type:** large headings on a clear size scale, so visitors see what matters most at a glance.
+  - **Subtle depth:** soft, low shadows or light layering on tiles and raised elements. Nothing heavy.
+  - **Motion:** animate only where it helps visitors follow what changed. Keep animations fluid and short, and make page and state changes seamless. Use CSS, including cross-document view transitions for page changes, and no animation libraries.
+  - **Microinteractions:** hover, focus and press states on links, buttons and tiles. Each one gives feedback on what the visitor did; none are decoration.
 - Buttons: black with gold text, or gold with black text.
 - Avoid: lots of icons, little decorative widgets, swooping lines, busy backgrounds, or anything that looks like a generic template.
-- Design around people and what they came to do: find the right service and get in touch. Keep it modern and minimal, and give every element a reason to be there.
+- Design around people and what they came to do: find the right service and get in touch. Keep it modern and intuitive, and give every element a reason to be there.
 - Accessibility: meet WCAG 2.2 AA. Large, readable text, strong contrast, simple navigation.
 - Must work on phones, tablets and desktops.
 - Keep pages fast: optimized images, little JavaScript.
-- Set colors, fonts, spacing and button styles once as CSS variables and reuse them everywhere.
-- Animations only where they help, like a button hover. Respect the visitor's reduced-motion setting.
+- Set colors, fonts, type sizes, spacing, shadows, animation timings and button styles once as CSS variables and reuse them everywhere.
+- Respect the visitor's reduced-motion setting: turn off nonessential animations and transitions.
+- If a design choice conflicts with accessibility, ease of use or speed, those win.
 - Respect privacy: collect only what's needed, no tracking without consent, nothing that autoplays.
 - Use new tech only when it clearly helps visitors.
 
